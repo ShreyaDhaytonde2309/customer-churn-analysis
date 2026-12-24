@@ -30,3 +30,15 @@ Set a password in `.env` and place `Telco-Customer-Churn.csv` in `data/`.
     python src/charts.py
 
 ![Churn rate by contract](charts/churn_by_contract.png)
+
+## Churn models
+
+    python src/train_models.py
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Logistic Regression | 0.739 | 0.505 | 0.781 | 0.613 |
+| Decision Tree | 0.735 | 0.500 | 0.807 | 0.618 |
+| Random Forest | 0.756 | 0.527 | 0.797 | 0.634 |
+
+Random Forest has the best F1 score and is used to score customers.
