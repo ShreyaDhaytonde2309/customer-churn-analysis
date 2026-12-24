@@ -1,7 +1,0 @@
-Total Customers = COUNTROWS(churn_scored)
-
-Churned Customers = CALCULATE([Total Customers], churn_scored[Churn] = "Yes")
-
-Churn Rate = DIVIDE([Churned Customers], [Total Customers])
-
-Revenue Lost = CALCULATE(SUM(churn_scored[MonthlyCharges]), churn_scored[Churn] = "Yes")

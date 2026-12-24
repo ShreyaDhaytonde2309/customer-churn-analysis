@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "card_revenue_lost",
+  "position": {
+    "x": 961,
+    "y": 95,
+    "z": 6,
+    "width": 307,
+    "height": 105,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "churn_scored"
+                    }
+                  },
+                  "Property": "Revenue Lost"
+                }
+              },
+              "queryRef": "churn_scored.Revenue Lost",
+              "nativeQueryRef": "Revenue Lost"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
