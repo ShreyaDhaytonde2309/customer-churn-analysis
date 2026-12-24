@@ -57,3 +57,10 @@ K-Means on tenure and monthly charges, with 4 clusters chosen by the elbow metho
 | Loyal, low charges | 1155 | 4.8% |
 
 ![Customer segments](charts/segments.png)
+
+## Dashboard
+
+1. Run the cleaning, model and segment scripts to create `data/churn_scored.csv`.
+2. Open `dashboard/churn_dashboard.pbip` in Power BI Desktop on Windows.
+3. Under Transform data, Edit parameters, set `DataFile` to the full path of the CSV.
+4. Click Refresh.

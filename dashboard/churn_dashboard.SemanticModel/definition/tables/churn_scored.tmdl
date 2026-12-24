@@ -1,0 +1,143 @@
+table churn_scored
+
+	measure 'Total Customers' = COUNTROWS(churn_scored)
+		formatString: #,0
+
+	measure 'Churned Customers' = CALCULATE([Total Customers], churn_scored[Churn] = "Yes")
+		formatString: #,0
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers])
+		formatString: 0.0%
+
+	measure 'Revenue Lost' = CALCULATE(SUM(churn_scored[MonthlyCharges]), churn_scored[Churn] = "Yes")
+		formatString: #,0
+
+	column customerID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customerID
+
+	column gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+
+	column SeniorCitizen
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+	column Partner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Partner
+
+	column Dependents
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dependents
+
+	column tenure
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tenure
+
+	column PhoneService
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+	column MultipleLines
+		dataType: string
+		summarizeBy: none
+		sourceColumn: MultipleLines
+
+	column InternetService
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column OnlineSecurity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+	column OnlineBackup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OnlineBackup
+
+	column DeviceProtection
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DeviceProtection
+
+	column TechSupport
+		dataType: string
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+	column StreamingTV
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreamingTV
+
+	column StreamingMovies
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StreamingMovies
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column PaperlessBilling
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+	column PaymentMethod
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column MonthlyCharges
+		dataType: double
+		summarizeBy: none
+		sourceColumn: MonthlyCharges
+
+	column TotalCharges
+		dataType: double
+		summarizeBy: none
+		sourceColumn: TotalCharges
+
+	column Churn
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Churn
+
+	column ChurnProbability
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ChurnProbability
+
+	column RiskLevel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RiskLevel
+
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition churn_scored = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFile), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"customerID", type text}, {"gender", type text}, {"SeniorCitizen", type text}, {"Partner", type text}, {"Dependents", type text}, {"tenure", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}, {"ChurnProbability", type number}, {"RiskLevel", type text}, {"Segment", type text}}, "en-US")
+				in
+				    Typed
