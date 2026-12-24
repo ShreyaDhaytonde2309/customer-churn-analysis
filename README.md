@@ -57,3 +57,7 @@ K-Means on tenure and monthly charges, with 4 clusters chosen by the elbow metho
 | Loyal, low charges | 1155 | 4.8% |
 
 ![Customer segments](charts/segments.png)
+
+## Dashboard
+
+Load `data/churn_scored.csv` in Power BI Desktop and add the measures from `dashboard/measures.dax`.
