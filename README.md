@@ -42,3 +42,18 @@ Set a password in `.env` and place `Telco-Customer-Churn.csv` in `data/`.
 | Random Forest | 0.756 | 0.527 | 0.797 | 0.634 |
 
 Random Forest has the best F1 score and is used to score customers.
+
+## Customer segments
+
+    python src/segments.py
+
+K-Means on tenure and monthly charges, with 4 clusters chosen by the elbow method.
+
+| Segment | Customers | Churn rate |
+|---|---|---|
+| New, high charges | 2204 | 49.2% |
+| New, low charges | 1732 | 24.5% |
+| Loyal, high charges | 1952 | 15.6% |
+| Loyal, low charges | 1155 | 4.8% |
+
+![Customer segments](charts/segments.png)
