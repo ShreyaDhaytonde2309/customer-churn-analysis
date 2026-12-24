@@ -24,3 +24,9 @@ Set a password in `.env` and place `Telco-Customer-Churn.csv` in `data/`.
 - Blank `TotalCharges` values belong to customers with zero tenure and are set to 0.
 - "No internet service" and "No phone service" are merged into "No".
 - `SeniorCitizen` is changed from 0/1 to No/Yes.
+
+## Charts
+
+    python src/charts.py
+
+![Churn rate by contract](charts/churn_by_contract.png)
